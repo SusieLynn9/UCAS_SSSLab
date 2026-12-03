@@ -1,34 +1,19 @@
-FROM ubuntu:18.04
+FROM --platform=linux/amd64 ubuntu:20.04
 
-# Install dependencies
-RUN dpkg --add-architecture i386 && \
-    apt-get update && \
-    apt-get install -y \
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install only essential tools (skip heavy deps like gcc-multilib)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
         python3 \
         python3-pip \
-        gcc \
         gdb \
-        vim \
-        wget \
-        curl \
-        git \
         file \
-        binutils \
         libc6-i386 \
-        lib32z1 \
-        lib32stdc++6 \
-        gcc-multilib \
-        checksec \
-        patchelf \
-    && apt-get clean
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Install pwntools and ROPgadget
-RUN pip3 install pwntools ROPgadget
-
-# Install pwndbg
-RUN git clone https://github.com/pwndbg/pwndbg /opt/pwndbg && \
-    cd /opt/pwndbg && \
-    ./setup.sh
+# Install pwntools (will pull capstone, unicorn, etc.)
+RUN pip3 install --no-cache-dir pwntools
 
 # Working directory
 WORKDIR /pwn
