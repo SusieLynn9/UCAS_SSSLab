@@ -1,0 +1,14 @@
+# 运行时产物
+core
+core.*
+*.core
+qemu_*.core
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# 编辑器 / 系统
+.DS_Store
+*.swp
