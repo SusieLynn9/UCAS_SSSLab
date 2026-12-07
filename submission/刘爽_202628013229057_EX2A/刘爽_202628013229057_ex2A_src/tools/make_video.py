@@ -118,9 +118,9 @@ def intro_frame():
     d.text((90, 170), "Lab 2A", font=F_SUB, fill=ACCENT)
     d.text((90, 210), "ROP 与栈溢出利用", font=F_TITLE, fill=WHITE)
     d.text((90, 290), "ret2text · ret2shellcode · ret2syscall", font=F_SUB, fill=TEXT)
-    d.text((90, 330), "ret2libc1 / 2 / 3 · ret2csu（附加题）", font=F_SUB, fill=TEXT)
+    d.text((90, 330), "ret2libc1 / 2 / 3 · ret2csu · SROP（两个附加题）", font=F_SUB, fill=TEXT)
     rounded(d, (90, 420, 330, 478), 10, (22, 27, 34), BORDER)
-    d.text((112, 436), "7 / 7  案例通过", font=F_SUB, fill=GREEN)
+    d.text((112, 436), "8 / 8  案例通过", font=F_SUB, fill=GREEN)
     d.text((90, 540), "所有日志来自真实运行（Docker / 原生 x86_64）", font=F_SUB, fill=DIM)
     d.text((90, H - 80), "UCAS · SSS · 2026-12", font=F_SMALL, fill=DIM)
     return img
@@ -130,10 +130,10 @@ def outro_frame():
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, 10, H), fill=GREEN)
-    d.text((90, 150), "7 / 7", font=F_BIG, fill=GREEN)
+    d.text((90, 150), "8 / 8", font=F_BIG, fill=GREEN)
     d.text((90, 300), "基础案例与附加题全部通过", font=F_TITLE, fill=WHITE)
     d.text((90, 390), "ret2text · ret2shellcode · ret2syscall", font=F_SUB, fill=TEXT)
-    d.text((90, 430), "ret2libc1/2/3 · ret2csu (HITCON level5)", font=F_SUB, fill=TEXT)
+    d.text((90, 430), "ret2libc1/2/3 · ret2csu · SROP (smallest)", font=F_SUB, fill=TEXT)
     d.text((90, 520), "github.com/SusieLynn9/UCAS_SSSLab", font=F_SUB, fill=ACCENT)
     d.text((90, 560), "branch: lab-2a-rop-stack-overflow-exploitation", font=F_SMALL, fill=DIM)
     d.text((90, H - 80), "报告、源码、证据日志均在仓库根目录", font=font(HEITI, 14), fill=DIM)
@@ -237,7 +237,7 @@ CASES = [
         ],
     ),
     dict(
-        tag="附加题",
+        tag="附加题一",
         title="ret2csu (level5)",
         subtitle="64 位通用 gadget：write 泄漏 → read 写入 → execve",
         cmd='python3 exp_ret2csu.py --cmd "echo PWNED; id"',
@@ -249,6 +249,23 @@ CASES = [
             "[*] execve    = 0x7fffff6bb170",
             "PWNED",
             "uid=0(root) gid=0(root) groups=0(root)",
+            "x86_64",
+            "[+] 验证标记 PWNED 已出现，exploit 成功",
+        ],
+    ),
+    dict(
+        tag="附加题二（高级）",
+        title="SROP (smallest-pwn)",
+        subtitle="伪造 sigreturn frame，恢复全部寄存器并栈迁移",
+        cmd='python3 exp_srop.py --cmd "echo PWNED; id"',
+        lines=[
+            "[*] smallest = 408 字节, entry = 0x4000b0",
+            "[*] start = 0x4000b0   syscall;ret = 0x4000be",
+            "[*] stage 1: 泄漏 stack = 0x7ffd0e3a4b30",
+            "[*] stage 2: sigreturn -> read(0, stack, 0x400)",
+            "[*] stage 3: sigreturn -> execve(\"/bin/sh\", 0, 0)",
+            "PWNED",
+            "uid=1234(user) gid=1234(user) groups=1234(user)",
             "x86_64",
             "[+] 验证标记 PWNED 已出现，exploit 成功",
         ],

@@ -2,7 +2,7 @@
 实验 2A 静态分析证据
 ========================================================================
 [环境]
-Linux f2b26c012e56 7.0.14-linuxkit #1 SMP PREEMPT Mon Nov 16 18:31:34 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Linux 75e01334b8d5 7.0.14-linuxkit #1 SMP PREEMPT Mon Nov 16 18:31:34 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
 ldd (Ubuntu GLIBC 2.31-0ubuntu9.17) 2.31
 Python 3.8.10
 pwntools 4.15.1
@@ -243,6 +243,17 @@ GOT write              = 0x601018
 BSS                 = 0x601040
 
 ========================================================================
+[smallest]
+========================================================================
+/pwn/binaries/smallest: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+RELRO:      No RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x400000)
+Entry: 0x4000b0
+BSS                 = n/a（无 section table）
+
+========================================================================
 [ret2syscall gadgets]
 ========================================================================
 0x080bb196 : pop eax ; ret
@@ -294,6 +305,48 @@ Strings information
   400625:	90                   	nop
   400626:	66 2e 0f 1f 84 00 00 	nop    WORD PTR cs:[rax+rax*1+0x0]
   40062d:	00 00 00
+
+========================================================================
+[smallest: smallest-pwn / SROP]
+========================================================================
+
+/pwn/binaries/smallest:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004000b0 <.text>:
+  4000b0:	48 31 c0             	xor    rax,rax
+  4000b3:	ba 00 04 00 00       	mov    edx,0x400
+  4000b8:	48 89 e6             	mov    rsi,rsp
+  4000bb:	48 89 c7             	mov    rdi,rax
+  4000be:	0f 05                	syscall 
+  4000c0:	c3                   	ret
+
+Gadgets information
+============================================================
+0x00000000004000c0 : ret
+0x00000000004000be : syscall
+
+Unique gadgets found: 2
+
+
+Elf file type is EXEC (Executable file)
+Entry point 0x4000b0
+There are 2 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  LOAD           0x0000000000000000 0x0000000000400000 0x0000000000400000
+                 0x00000000000000c1 0x00000000000000c1  R E    0x200000
+  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000000 0x0000000000000000  RW     0x10
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .text 
+   01
 
 ========================================================================
 [libc offsets]

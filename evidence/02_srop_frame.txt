@@ -1,0 +1,34 @@
+=== smallest 文件与段 ===
+binaries/smallest: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+  Class:                             ELF64
+  Type:                              EXEC (Executable file)
+  Entry point address:               0x4000b0
+
+=== 反汇编 ===
+
+binaries/smallest:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004000b0 <.text>:
+  4000b0:	48 31 c0             	xor    rax,rax
+  4000b3:	ba 00 04 00 00       	mov    edx,0x400
+  4000b8:	48 89 e6             	mov    rsi,rsp
+  4000bb:	48 89 c7             	mov    rdi,rax
+  4000be:	0f 05                	syscall 
+  4000c0:	c3                   	ret    
+
+=== SigreturnFrame 长度与关键字段 ===
+Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+len = 304 0x130
+uc_flags = 0x0
+rdi = 0x41414141
+rsi = 0x0
+rdx = 0x0
+rax = 0x3b
+rsp = 0x42424242
+rip = 0x4000be
+first 16 bytes: 00000000000000000000000000000000

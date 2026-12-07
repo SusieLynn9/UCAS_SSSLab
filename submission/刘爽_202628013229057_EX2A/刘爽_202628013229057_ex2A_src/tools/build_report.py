@@ -115,6 +115,7 @@ def main():
     body = body.replace("<h2>1 实验概述</h2>", '<h2 class="page-break">1 实验概述</h2>')
     body = body.replace("<h2>3 基础案例", '<h2 class="page-break">3 基础案例')
     body = body.replace("<h2>4 附加题", '<h2 class="page-break">4 附加题')
+    body = body.replace("<h2>5 附加题二", '<h2 class="page-break">5 附加题二')
     body = body.replace("<h2>附录 A", '<h2 class="page-break">附录 A')
 
     html = f"""<!DOCTYPE html>

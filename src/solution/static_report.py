@@ -43,7 +43,7 @@ def main():
     p("")
 
     bins = ["ret2text", "ret2shellcode", "ret2syscall",
-            "ret2libc1", "ret2libc2", "ret2libc3", "level5"]
+            "ret2libc1", "ret2libc2", "ret2libc3", "level5", "smallest"]
     for name in bins:
         path = os.path.join(BIN, name)
         p("=" * 72)
@@ -63,7 +63,10 @@ def main():
                 p("GOT %-18s = %#x" % (key, e.got[key]))
             for s in e.search(b"/bin/sh"):
                 p("STR /bin/sh         = %#x" % s)
-            p("BSS                 = %#x" % e.bss())
+            try:
+                p("BSS                 = %#x" % e.bss())
+            except Exception:
+                p("BSS                 = n/a（无 section table）")
         except Exception as ex:
             p("ELF parse error: %s" % ex)
         p("")
@@ -84,6 +87,17 @@ def main():
     p("=" * 72)
     p(sh("objdump -d -M intel %s | sed -n '/<__libc_csu_init>:/,/^$/p'"
          % os.path.join(BIN, "level5")))
+    p("")
+
+    p("=" * 72)
+    p("[smallest: smallest-pwn / SROP]")
+    p("=" * 72)
+    p(sh("objdump -d -M intel %s" % os.path.join(BIN, "smallest")))
+    p("")
+    p(sh("ROPgadget --binary %s --only 'syscall|ret' | head -20"
+         % os.path.join(BIN, "smallest")))
+    p("")
+    p(sh("readelf -l %s" % os.path.join(BIN, "smallest")))
     p("")
 
     p("=" * 72)

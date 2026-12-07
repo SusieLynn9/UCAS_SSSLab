@@ -3,8 +3,13 @@
   "student_id": "202628013229057",
   "lab": "EX2A",
   "zip": "刘爽_202628013229057_EX2A.zip",
-  "bytes": 1719205,
-  "sha256": "c376fa3e0cd4abbafeea251b7d54e67fc9ca915a84f132224925fb9e23cb987b",
-  "report_pages": 24,
-  "video_duration_s": 43.32
+  "bytes": 2887696,
+  "sha256": "709bea251e45668a43edde32bfd9d6823c3c3c3b3afda79476f5ca54e0abf74a",
+  "report_pages": 32,
+  "video_duration_s": 49.04,
+  "cases": 8,
+  "bonus": [
+    "ret2csu",
+    "SROP smallest-pwn"
+  ]
 }
