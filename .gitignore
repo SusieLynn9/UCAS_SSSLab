@@ -1,23 +1,18 @@
-.DS_Store
+# 运行时产物
+core
+core.*
+*.core
+qemu_*.core
+
+# Python
 __pycache__/
 *.py[cod]
 .venv/
-tmp/
-/output/*
-!/output/pdf/
-/output/pdf/*
-!/output/pdf/刘爽_202628013229057_ex1B_report.pdf
-.superpowers/
-*.pcap
-*.pcapng
-!samples/*.pcap
 
-# Local documentation
-/docs/
-/.worktrees/
-/runtime/
-/state/
-/certs/
-/downloads/
-*.part
-*.part.json
+# 编辑器 / 系统
+.DS_Store
+*.swp
+
+# 生成物 / 课程资料
+docs/report.html
+docs/course/

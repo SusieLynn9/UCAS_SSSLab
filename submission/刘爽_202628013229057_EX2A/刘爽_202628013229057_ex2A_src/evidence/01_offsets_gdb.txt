@@ -1,0 +1,63 @@
+===== ret2text (break at 0x080486AE) =====
+There is something amazing here, do you know anything?
+
+Breakpoint 1, 0x080486ae in main () at ret2text.c:24
+24	ret2text.c: No such file or directory.
+ebp=0xffff5108 esp=0xffff5080 buf=esp+0x1c offset=112
+=> 0x80486ae <main+102>:	call   0x8048460 <gets@plt>
+   0x80486b3 <main+107>:	movl   $0x80487a4,(%esp)
+
+===== ret2shellcode (break at 0x08048593) =====
+No system for you this time !!!
+
+Breakpoint 1, 0x08048593 in main () at ret2shellcode.c:14
+14	ret2shellcode.c: No such file or directory.
+ebp=0xffff5108 esp=0xffff5080 buf=esp+0x1c offset=112
+=> 0x8048593 <main+102>:	call   0x80483d0 <gets@plt>
+   0x8048598 <main+107>:	movl   $0x64,0x8(%esp)
+
+===== ret2libc1 (break at 0x0804867E) =====
+RET2LIBC >_<
+
+Breakpoint 1, 0x0804867e in main () at ret2libc1.c:27
+27	ret2libc1.c: No such file or directory.
+ebp=0xffff5108 esp=0xffff5080 buf=esp+0x1c offset=112
+=> 0x804867e <main+102>:	call   0x8048430 <gets@plt>
+   0x8048683 <main+107>:	mov    $0x0,%eax
+
+===== ret2libc2 (break at 0x080486BA) =====
+Something surprise here, but I don't think it will work.
+What do you think ?
+Breakpoint 1, 0x080486ba in main () at ret2libc.c:27
+27	ret2libc.c: No such file or directory.
+ebp=0xffff5108 esp=0xffff5080 buf=esp+0x1c offset=112
+=> 0x80486ba <main+114>:	call   0x8048460 <gets@plt>
+   0x80486bf <main+119>:	mov    $0x0,%eax
+
+===== ret2libc3 (break at 0x0804868A) =====
+No surprise anymore, system disappeard QQ.
+Can you find it !?
+Breakpoint 1, 0x0804868a in main () at ret2libcGOT.c:27
+27	ret2libcGOT.c: No such file or directory.
+ebp=0xffff5108 esp=0xffff5080 buf=esp+0x1c offset=112
+=> 0x804868a <main+114>:	call   0x8048440 <gets@plt>
+   0x804868f <main+119>:	mov    $0x0,%eax
+
+===== level5 (break at 0x40057f) =====
+Hello, World
+
+Breakpoint 1, 0x000000000040057f in vulnerable_function ()
+rbp=0x7fffffff5c10 buf=rbp-0x80 offset=136
+=> 0x40057f <vulnerable_function+25>:	call   0x400440 <read@plt>
+   0x400584 <vulnerable_function+30>:	nop
+
+===== ret2libc3 (第二次进入 main) =====
+No surprise anymore, system disappeard QQ.
+Can you find it !?
+Breakpoint 1, 0x0804868a in main () at ret2libcGOT.c:27
+1st ebp=0xffff5108 esp=0xffff5080 offset=112
+(puts 泄漏出的 4 字节 libc 地址略)
+No surprise anymore, system disappeard QQ.
+Can you find it !?
+Breakpoint 1, 0x0804868a in main () at ret2libcGOT.c:27
+2nd ebp=0xffff5110 esp=0xffff5090 offset=104
