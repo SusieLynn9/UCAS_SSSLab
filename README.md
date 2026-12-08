@@ -24,7 +24,7 @@
 ├── Dockerfile
 ├── README.md
 ├── binaries/              # 8 个题目 ELF；legacy/ 保留修复前损坏文件
-├── src/solution/          # 最终 exploit、公共库、gdb/证据脚本
+├── src/                   # 最终 exploit、公共库、gdb/证据脚本
 │   └── source/            # 题目官方 C 源码 + smallest 还原汇编
 ├── evidence/              # checksec、gdb 偏移、真实运行日志
 ├── docs/
@@ -32,11 +32,10 @@
 │   ├── report.md
 │   ├── report.pdf         # 中文报告（含两个附加题）
 │   └── demo.mp4           # 演示视频（8 个案例）
-├── tools/                 # 报告 PDF / 视频生成脚本
 └── submission/            # 按课程命名规则打好的提交文件
 ```
 
-`src/` 下只有 `solution/`，不再保留早期 `_v2.py`、`exp_*.py` 草稿和临时分析脚本。
+`src/` 直接放最终 exploit、公共库和证据脚本；不再保留早期 `_v2.py`、`exp_*.py` 草稿、临时分析脚本或额外的 `solution/` 目录层。
 
 ## 环境
 
@@ -52,7 +51,7 @@
 docker build --platform linux/amd64 -t sss-lab2a .
 
 docker run --rm --platform linux/amd64 -e TERM=xterm \
-  -v "$PWD":/pwn -w /pwn/src/solution sss-lab2a \
+  -v "$PWD":/pwn -w /pwn/src sss-lab2a \
   bash -c 'python3 exp_ret2text.py --cmd "echo PWNED; id; uname -m; exit"'
 ```
 
@@ -71,7 +70,7 @@ python3 exp_srop.py --cmd 'echo PWNED; id; uname -m; exit'
 一键复现全部案例（ret2shellcode 需原生内核语义；Docker 中可 `SKIP_SROP=1` 跳过 SROP）：
 
 ```bash
-cd src/solution
+cd src
 bash collect_evidence.sh
 ```
 
@@ -92,5 +91,5 @@ bash collect_evidence.sh
 
 - 容器内 6 个基础案例和 ret2csu 的日志以 glibc 2.31 的偏移为准；原生环境的 libc 数值不同，但方法一致。
 - SROP 的日志是原生 x86_64 结果；报告第 5.8 节单独说明了 Docker/Rosetta 的栈边界差异。
-- 题目二进制与 C 源码来自 CTF-Wiki `ctf-challenges`（BambooFox）和 HITCON Training；`src/solution/source` 是题目源码，不是我们的 solution。
+- 题目二进制与 C 源码来自 CTF-Wiki `ctf-challenges`（BambooFox）和 HITCON Training；`src/source` 是题目源码，不是我们的解题代码。
 - 仓库分支：`lab-2a-rop-stack-overflow-exploitation`。

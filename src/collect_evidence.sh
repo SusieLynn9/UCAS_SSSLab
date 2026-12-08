@@ -5,7 +5,7 @@
 set -u
 
 cd "$(dirname "$0")"
-EVID=../../evidence
+EVID=../evidence
 mkdir -p "$EVID"
 
 CMD='echo PWNED; id; uname -m; exit'

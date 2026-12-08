@@ -9,7 +9,7 @@ from pwn import *
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BIN_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "binaries"))
+BIN_DIR = os.path.abspath(os.path.join(HERE, "..", "binaries"))
 
 
 def bin_path(name: str) -> str:

@@ -9,8 +9,8 @@ from pwn import *
 
 context.log_level = "error"
 HERE = os.path.dirname(os.path.abspath(__file__))
-BIN = os.path.abspath(os.path.join(HERE, "..", "..", "binaries"))
-OUT = os.path.join(HERE, "..", "..", "evidence")
+BIN = os.path.abspath(os.path.join(HERE, "..", "binaries"))
+OUT = os.path.join(HERE, "..", "evidence")
 
 
 def sh(cmd):

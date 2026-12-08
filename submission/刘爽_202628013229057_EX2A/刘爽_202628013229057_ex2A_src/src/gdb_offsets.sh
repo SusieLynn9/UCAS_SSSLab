@@ -6,7 +6,7 @@
 # 因此 offset = ebp+4 - (esp+0x1c)。
 set -u
 cd "$(dirname "$0")"
-EVID=../../evidence
+EVID=../evidence
 mkdir -p "$EVID"
 OUT="$EVID/01_offsets_gdb.txt"
 : > "$OUT"
@@ -26,7 +26,7 @@ measure_i386 () {
         gdb -q -batch \
             -ex "set pagination off" \
             -ex "set confirm off" \
-            -ex "file ../../binaries/$name" \
+            -ex "file ../binaries/$name" \
             -ex "break *$bp" \
             -ex "run < $input" \
             -ex 'printf "ebp=%p esp=%p buf=esp+0x1c offset=%d\n", $ebp, $esp, $ebp+4-($esp+0x1c)' \
@@ -48,7 +48,7 @@ measure_i386 ret2libc3     0x0804868A
     gdb -q -batch \
         -ex "set pagination off" \
         -ex "set confirm off" \
-        -ex "file ../../binaries/level5" \
+        -ex "file ../binaries/level5" \
         -ex "break *0x40057f" \
         -ex "run" \
         -ex 'printf "rbp=%p buf=rbp-0x80 offset=%d\n", $rbp, ($rbp+8)-($rbp-0x80)' \
@@ -63,7 +63,7 @@ echo >> "$OUT"
     gdb -q -batch \
         -ex "set pagination off" \
         -ex "set confirm off" \
-        -ex "file ../../binaries/ret2libc3" \
+        -ex "file ../binaries/ret2libc3" \
         -ex "break *0x0804868A" \
         -ex "run < /tmp/ret2libc3_stage1.bin" \
         -ex 'printf "1st ebp=%p esp=%p offset=%d\n", $ebp, $esp, $ebp+4-($esp+0x1c)' \
